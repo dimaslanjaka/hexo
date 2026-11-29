@@ -1,5 +1,6 @@
 const config = require('eslint-config-hexo/ts');
 const testConfig = require('eslint-config-hexo/ts-test');
+const globals = require('globals');
 
 /**
  * @type {import('eslint').Linter.Config[]}
@@ -43,7 +44,14 @@ module.exports = [
   // Configurations applied only to test files
   ...testConfig.map(config => ({
     ...config,
-    files: ['test/**/*.ts'],
+    files: ['test/**/*.cjs', 'test/**/*.js', 'test/**/*.mjs', 'test/**/*.ts'],
+    languageOptions: {
+      ...config.languageOptions,
+      globals: {
+        ...config.languageOptions?.globals || {},
+        ...globals.mocha
+      }
+    },
     rules: {
       ...config.rules,
       '@typescript-eslint/no-explicit-any': 0,
